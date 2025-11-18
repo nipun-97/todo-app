@@ -1,0 +1,16 @@
+version: "3.9"
+
+services:
+  mongo:
+    image: mongo:6.0
+    container_name: todo-mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+
+volumes:
+  mongo-data:
+    name: mongo-data
+
